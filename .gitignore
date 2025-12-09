@@ -25,3 +25,21 @@ uv.lock
 # OS
 .DS_Store
 Thumbs.db
+
+#front_end
+# Ignore full frontend folder
+frontend/
+frontend/dist/
+frontend/node_modules/
+
+# Ignore animation or media files
+*.gif
+*.mp4
+*.mov
+*.webm
+*.zip
+*.rar
+
+# Ignore huge asset folders
+assets/animations/
+assets/videos/

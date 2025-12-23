@@ -9,8 +9,7 @@ from backend.shared.config import settings  # REVERT: add 'backend.' back
 from backend.driver_backend.controllers import (  # REVERT: add 'backend.' back
     driver_controller,
     shipment_controller,
-    pricing_controller,
-    voice_controller  # JUST ADD THIS LINE
+    pricing_controller
 )
 
 # Create database tables
@@ -51,12 +50,6 @@ app.include_router(
     pricing_controller.router,
     prefix="/api/driver",
     tags=["Pricing"]
-)
-
-app.include_router(
-    voice_controller.router,
-    prefix="/api/driver",
-    tags=["Voice Assistant"]
 )
 
 @app.get("/")

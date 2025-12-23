@@ -27,7 +27,10 @@ Driver Controller - Handle driver-related routes
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import Dict
-
+# Add this import at the top
+from backend.driver_backend.schemas.driver_schemas import (
+    VoiceCommandRequest, VoiceCommandResponse  # ADD THESE
+)
 # Database + Service
 from backend.shared.database import get_db
 from backend.driver_backend.services.driver_service import DriverService
@@ -78,7 +81,8 @@ def get_dashboard(
     db: Session = Depends(get_db)
 ):
     service = DriverService(db)
-    return service.get_dashboard_data(current_driver["id"])
+    return service.get_dashboard_data(current_driver["driver_id"])
+
 
 
 # ==================== UPDATE LOCATION ====================
@@ -96,3 +100,21 @@ def update_location(
         location_name=location.location_name
     )
 
+# Add this new endpoint to the router
+@router.post("/voice-command", response_model=VoiceCommandResponse)
+def process_voice_command(
+    request: VoiceCommandRequest,
+    current_driver: Dict = Depends(get_current_driver),
+    db: Session = Depends(get_db)
+):
+    """
+    Process voice command from driver.
+    SAFETY: Only 4 allowed intents with strict keyword matching.
+    """
+    service = DriverService(db)
+    result = service.process_voice_command(
+        command=request.command,
+        shipment_id=request.shipment_id,
+        driver_id=current_driver["driver_id"]
+    )
+    return result

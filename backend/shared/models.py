@@ -95,6 +95,11 @@ class Shipment(Base):
 
     status = Column(Enum(ShipmentStatus), default=ShipmentStatus.PENDING)
 
+    # -------------------- AI ETA PREDICTION -------------------
+    predicted_eta_at = Column(DateTime, nullable=True)
+    eta_generated_at = Column(DateTime, nullable=True)
+
+
     estimated_delivery = Column(DateTime)
     actual_delivery = Column(DateTime, nullable=True)
 

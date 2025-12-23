@@ -40,7 +40,7 @@ def get_assigned_shipments(
     Get all shipments assigned to the driver
     """
     service = ShipmentService(db)
-    return service.get_assigned_shipments(current_driver["id"])
+    return service.get_assigned_shipments(current_driver["driver_id"])
 
 @router.get("/shipments/{shipment_id}", response_model=ShipmentDetailResponse)
 def get_shipment_details(
@@ -52,7 +52,7 @@ def get_shipment_details(
     Get detailed information about a specific shipment
     """
     service = ShipmentService(db)
-    return service.get_shipment_details(shipment_id, current_driver["id"])
+    return service.get_shipment_details(shipment_id, current_driver["driver_id"])
 
 @router.post("/shipments/pickup")
 def mark_shipment_picked_up(
@@ -67,7 +67,7 @@ def mark_shipment_picked_up(
     service = ShipmentService(db)
     return service.mark_picked_up(
         request.shipment_id,
-        current_driver["id"],
+        current_driver["driver_id"],
         request.notes
     )
 
@@ -84,7 +84,7 @@ def mark_shipment_in_transit(
     service = ShipmentService(db)
     return service.mark_in_transit(
         request.shipment_id,
-        current_driver["id"],
+        current_driver["driver_id"],
         request.notes
     )
 
@@ -101,7 +101,7 @@ def mark_shipment_out_for_delivery(
     service = ShipmentService(db)
     return service.mark_out_for_delivery(
         request.shipment_id,
-        current_driver["id"],
+        current_driver["driver_id"],
         request.notes
     )
 @router.post("/shipments/deliver")
@@ -117,7 +117,7 @@ def mark_shipment_delivered(
     service = ShipmentService(db)
     return service.mark_delivered(
         request.shipment_id,
-        current_driver["id"],
+        current_driver["driver_id"],
         request.signature,
         request.photo_proof,
         request.notes
@@ -136,7 +136,7 @@ def mark_delivery_failed(
     service = ShipmentService(db)
     return service.mark_failed(
         request.shipment_id,
-        current_driver["id"],
+        current_driver["driver_id"],
         request.failure_reason.value,
         request.notes
     )
@@ -153,7 +153,7 @@ def collect_cod_payment(
     service = ShipmentService(db)
     return service.collect_cod(
         request.shipment_id,
-        current_driver["id"],
+        current_driver["driver_id"],
         request.amount_collected
     )
 
@@ -170,7 +170,7 @@ def confirm_customs_clearance(
     service = ShipmentService(db)
     return service.confirm_customs_clearance(
         request.shipment_id,
-        current_driver["id"],
+        current_driver["driver_id"],
         request.clearance_notes
     )
 
@@ -187,7 +187,7 @@ def confirm_port_pickup(
     service = ShipmentService(db)
     return service.confirm_port_pickup(
         request.shipment_id,
-        current_driver["id"],
+        current_driver["driver_id"],
         request.port_location,
         request.notes
     )
@@ -204,7 +204,7 @@ def report_traffic_delay(
     service = ShipmentService(db)
     return service.report_delay(
         request.shipment_id,
-        current_driver["id"],
+        current_driver["driver_id"],
         request.delay_reason,
         request.notes
     )

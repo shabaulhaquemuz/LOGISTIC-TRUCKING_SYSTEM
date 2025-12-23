@@ -1,31 +1,926 @@
-.shipments-container {
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 20px;
-    color: #fff;
+/* ============================================
+   SUPPLYLINK SHIPMENTS - PREMIUM CSS
+   Ultra Modern Glass-Futurism Design
+   ============================================ */
+
+/* ---------------- CSS CUSTOM PROPERTIES ---------------- */
+:root {
+    /* Brand Colors */
+    --color-primary: #EB4304;
+    --color-primary-dark: #c73803;
+    --color-coral: #DC8360;
+    --color-teal: #236571;
+    --color-teal-light: #2e8393;
+    --color-dark: #191919;
+    --color-darker: #0f0f0f;
+    --color-light: #FCFCFC;
+    --color-orange: #ff6b35;
+    --color-gold: #f7931e;
+    
+    /* Glassmorphism Colors */
+    --glass-bg: rgba(46, 47, 52, 0.4);
+    --glass-border: rgba(252, 252, 252, 0.1);
+    --glass-highlight: rgba(252, 252, 252, 0.05);
+    
+    /* Spacing & Sizing */
+    --spacing-xs: 8px;
+    --spacing-sm: 12px;
+    --spacing-md: 20px;
+    --spacing-lg: 32px;
+    --spacing-xl: 48px;
+    
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    
+    /* Animations */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------------- BASE STYLES ---------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.sl-body,
+body {
+    background: #0a0e27;
+    color: var(--color-light);
+    font-family: "Outfit", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------- ANIMATED BACKGROUND ---------------- */
+.bg-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 15% 30%, rgba(235, 67, 4, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 85% 70%, rgba(35, 101, 113, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(220, 131, 96, 0.08) 0%, transparent 40%);
+    z-index: 0;
+    pointer-events: none;
+    animation: bgPulse 15s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Legacy ambient background support */
+.ambient-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: float 20s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
+    top: -250px;
+    right: -200px;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--color-teal) 0%, transparent 70%);
+    bottom: -150px;
+    left: -150px;
+    animation-delay: 7s;
+}
+
+.orb-3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, var(--color-coral) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: 14s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(30px, -30px) scale(1.1);
+    }
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+}
+
+.content-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------------- NAVBAR ---------------- */
+.navbar {
+    background: rgba(15, 20, 40, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(235, 67, 4, 0.2);
+    padding: 20px var(--spacing-xl);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    animation: slideDown 0.6s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-coral) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 22px;
+    color: white;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(235, 67, 4, 0.5);
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.logo-pulse {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    border: 2px solid var(--color-primary);
+    animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+.nav-brand h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--color-orange) 0%, var(--color-gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-subtitle {
+    font-size: 13px;
+    color: #94a3b8;
+    letter-spacing: 2px;
+    margin-top: 4px;
+    text-transform: uppercase;
+    display: block;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm);
+    color: var(--color-light);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all var(--transition-base);
+}
+
+.nav-link svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2.5;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------------- PAGE CONTAINER ---------------- */
+.page-container {
+    padding: var(--spacing-xl);
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------------- PAGE HEADER ---------------- */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.page-title-wrapper {
+    position: relative;
+}
+
+.page-title {
+    font-size: 36px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    margin: 0;
+    background: linear-gradient(135deg, var(--color-orange) 0%, var(--color-gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.title-icon {
+    font-size: 40px;
+    filter: drop-shadow(0 4px 8px rgba(235, 67, 4, 0.4));
+}
+
+.title-underline {
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary), transparent);
+    border-radius: 2px;
+    animation: expandWidth 0.8s ease-out 0.4s both;
+}
+
+@keyframes expandWidth {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100px;
+    }
+}
+
+/* ---------------- SHIPMENT STATS ---------------- */
+.shipment-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 32px;
+    background: linear-gradient(135deg, rgba(20, 25, 45, 0.9) 0%, rgba(15, 20, 40, 0.95) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 107, 53, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    min-width: 120px;
+    transition: all var(--transition-base);
+}
+
+.stat-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 107, 53, 0.4);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--color-orange) 0%, var(--color-gold) 60%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ---------------- SHIPMENTS LIST ---------------- */
+.shipments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
 
 .shipment-card {
-    background: #232327;
-    padding: 18px;
-    border-radius: 14px;
-    margin-bottom: 16px;
+    background: linear-gradient(135deg, rgba(20, 25, 45, 0.8) 0%, rgba(15, 20, 40, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 107, 53, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
-    transition: 0.2s;
-    border: 1px solid #3c3d43;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.6s ease-out both;
+}
+
+.shipment-card:nth-child(1) { animation-delay: 0.1s; }
+.shipment-card:nth-child(2) { animation-delay: 0.15s; }
+.shipment-card:nth-child(3) { animation-delay: 0.2s; }
+.shipment-card:nth-child(4) { animation-delay: 0.25s; }
+.shipment-card:nth-child(5) { animation-delay: 0.3s; }
+.shipment-card:nth-child(n+6) { animation-delay: 0.35s; }
+
+.shipment-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-coral));
+    opacity: 0;
+    transition: opacity var(--transition-base);
 }
 
 .shipment-card:hover {
-    transform: translateY(-2px);
-    background: #2e2f34;
+    transform: translateY(-6px);
+    border-color: rgba(255, 107, 53, 0.5);
+    box-shadow: 
+        0 16px 60px rgba(0, 0, 0, 0.6),
+        0 0 60px rgba(255, 107, 53, 0.2);
 }
 
-.shipment-title {
+.shipment-card:hover::before {
+    opacity: 1;
+}
+
+/* ---------------- SHIPMENT CARD HEADER ---------------- */
+.shipment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.shipment-id {
     font-size: 18px;
+    font-weight: 700;
+    color: var(--color-light);
+}
+
+.status-badge {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.badge-pending {
+    background: rgba(240, 173, 78, 0.2);
+    color: #f0ad4e;
+    border: 1px solid rgba(240, 173, 78, 0.4);
+}
+
+.badge-pending::before {
+    background: #f0ad4e;
+    box-shadow: 0 0 8px #f0ad4e;
+}
+
+.badge-assigned {
+    background: rgba(2, 117, 216, 0.2);
+    color: #0275d8;
+    border: 1px solid rgba(2, 117, 216, 0.4);
+}
+
+.badge-assigned::before {
+    background: #0275d8;
+    box-shadow: 0 0 8px #0275d8;
+}
+
+.badge-in_transit {
+    background: rgba(91, 192, 222, 0.2);
+    color: #5bc0de;
+    border: 1px solid rgba(91, 192, 222, 0.4);
+}
+
+.badge-in_transit::before {
+    background: #5bc0de;
+    box-shadow: 0 0 8px #5bc0de;
+    animation: statusBlink 2s ease-in-out infinite;
+}
+
+.badge-out_for_delivery {
+    background: rgba(92, 184, 92, 0.2);
+    color: #5cb85c;
+    border: 1px solid rgba(92, 184, 92, 0.4);
+}
+
+.badge-out_for_delivery::before {
+    background: #5cb85c;
+    box-shadow: 0 0 8px #5cb85c;
+    animation: statusBlink 2s ease-in-out infinite;
+}
+
+.badge-delivered {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+    border: 1px solid rgba(0, 255, 136, 0.4);
+}
+
+.badge-delivered::before {
+    background: #00ff88;
+    box-shadow: 0 0 8px #00ff88;
+}
+
+.badge-failed {
+    background: rgba(217, 83, 79, 0.2);
+    color: #d9534f;
+    border: 1px solid rgba(217, 83, 79, 0.4);
+}
+
+.badge-failed::before {
+    background: #d9534f;
+    box-shadow: 0 0 8px #d9534f;
+}
+
+.badge-cancelled {
+    background: rgba(150, 150, 150, 0.2);
+    color: #999;
+    border: 1px solid rgba(150, 150, 150, 0.4);
+}
+
+.badge-cancelled::before {
+    background: #999;
+    box-shadow: 0 0 8px #999;
+}
+
+.badge-unknown {
+    background: rgba(150, 150, 150, 0.2);
+    color: #94a3b8;
+    border: 1px solid rgba(150, 150, 150, 0.4);
+}
+
+.badge-unknown::before {
+    background: #94a3b8;
+    box-shadow: 0 0 8px #94a3b8;
+}
+
+@keyframes statusBlink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* ---------------- SHIPMENT CARD BODY ---------------- */
+.shipment-body {
+    margin-top: 20px;
+    display: grid;
+    gap: 12px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--color-teal);
+    transition: all var(--transition-fast);
+}
+
+.row:hover {
+    background: rgba(0, 0, 0, 0.5);
+    border-left-color: var(--color-primary);
+    transform: translateX(4px);
+}
+
+.label {
+    font-size: 14px;
+    color: #94a3b8;
     font-weight: 600;
 }
 
-.shipment-status {
-    font-size: 14px;
-    opacity: 0.7;
+.value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-light);
+    text-align: right;
+}
+
+/* ---------------- COD BADGE ---------------- */
+.cod-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffa726, #ff9800);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #1a1a1a;
+    box-shadow: 0 2px 8px rgba(255, 167, 38, 0.3);
+    margin-left: 8px;
+}
+
+/* ---------------- SHIPMENT FOOTER ---------------- */
+.shipment-footer {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-view {
+    padding: 12px 28px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-coral));
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: "Outfit", sans-serif;
+    transition: all var(--transition-base);
+    box-shadow: 0 8px 24px rgba(235, 67, 4, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-view::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-view:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(235, 67, 4, 0.6);
+}
+
+.btn-view:hover::before {
+    left: 100%;
+}
+
+.btn-view:active {
+    transform: translateY(0);
+}
+
+/* ---------------- EMPTY MESSAGE ---------------- */
+.empty-message {
+    text-align: center;
+    margin-top: 60px;
+    padding: 80px 40px;
+    background: linear-gradient(135deg, rgba(20, 25, 45, 0.6) 0%, rgba(15, 20, 40, 0.8) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 107, 53, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.empty-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+    opacity: 0.4;
+    stroke-width: 1.5;
+    color: #94a3b8;
+}
+
+.empty-message p {
+    font-size: 20px;
+    color: #94a3b8;
+    margin-bottom: 32px;
+    font-weight: 500;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--color-teal), var(--color-teal-light));
+    color: white;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all var(--transition-base);
+    box-shadow: 0 8px 24px rgba(35, 101, 113, 0.4);
+}
+
+.btn-back:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(35, 101, 113, 0.6);
+}
+
+.btn-back:active {
+    transform: translateY(0);
+}
+
+/* ---------------- LOADING & ERROR STATES ---------------- */
+.loading {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, rgba(46, 47, 52, 0.3), rgba(46, 47, 52, 0.1));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+}
+
+.error {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, rgba(217, 83, 79, 0.2), rgba(183, 28, 28, 0.1));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(217, 83, 79, 0.3);
+}
+
+/* ---------------- LOADING SPINNER ---------------- */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------------- RESPONSIVE DESIGN ---------------- */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 16px 24px;
+    }
+    
+    .nav-logo {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+    
+    .nav-brand h1 {
+        font-size: 22px;
+    }
+    
+    .nav-subtitle {
+        display: none;
+    }
+    
+    .navbar-right {
+        gap: 12px;
+    }
+    
+    .nav-link {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+    
+    .nav-link svg {
+        display: none;
+    }
+    
+    .page-container {
+        padding: 24px 20px;
+    }
+    
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .page-title {
+        font-size: 28px;
+    }
+    
+    .title-icon {
+        font-size: 32px;
+    }
+    
+    .shipment-stats {
+        width: 100%;
+        justify-content: space-around;
+    }
+    
+    .stat-item {
+        padding: 16px 24px;
+        min-width: 100px;
+    }
+    
+    .stat-value {
+        font-size: 28px;
+    }
+    
+    .shipment-card {
+        padding: 24px;
+    }
+    
+    .shipment-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .shipment-body {
+        gap: 10px;
+    }
+    
+    .row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px 16px;
+    }
+    
+    .label {
+        font-size: 13px;
+    }
+    
+    .value {
+        text-align: left;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-brand h1 {
+        font-size: 18px;
+    }
+    
+    .page-title {
+        font-size: 24px;
+    }
+    
+    .title-icon {
+        font-size: 28px;
+    }
+    
+    .stat-value {
+        font-size: 24px;
+    }
+    
+    .shipment-card {
+        padding: 20px;
+    }
+    
+    .empty-message {
+        padding: 60px 24px;
+    }
+}
+
+/* ---------------- ACCESSIBILITY ---------------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .gradient-orb,
+    .logo-pulse,
+    .badge-in_transit::before,
+    .badge-out_for_delivery::before {
+        animation: none;
+    }
+}
+
+/* ---------------- PRINT STYLES ---------------- */
+@media print {
+    .navbar,
+    .shipment-footer,
+    .btn-view,
+    .btn-back {
+        display: none;
+    }
+    
+    .page-container {
+        padding: 20px;
+    }
+    
+    .shipment-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
 }

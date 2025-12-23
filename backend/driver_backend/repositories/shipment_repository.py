@@ -157,3 +157,25 @@ class ShipmentRepository:
             self.db.commit()
             return True
         return False
+    # Add this method to ShipmentRepository class
+    def update_shipment_status(self, shipment_id: int, new_status: str) -> bool:
+        """Update shipment status safely"""
+        from backend.driver_backend.utils.enums import ShipmentStatus
+        
+        shipment = self.db.query(Shipment).filter(Shipment.id == shipment_id).first()
+        if not shipment:
+            return False
+        
+        # Convert string to enum
+        try:
+            status_enum = ShipmentStatus[new_status]
+            shipment.status = status_enum
+            shipment.updated_at = datetime.utcnow()
+            self.db.commit()
+            return True
+        except KeyError:
+            return False
+
+    def get_shipment_by_id(self, shipment_id: int):
+        """Get shipment by ID"""
+        return self.db.query(Shipment).filter(Shipment.id == shipment_id).first()

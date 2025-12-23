@@ -20,6 +20,7 @@ Driver Request/Response Schemas
 from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
 from datetime import datetime
+from typing import Optional
 
 class DriverRegisterRequest(BaseModel):
     full_name: str
@@ -68,3 +69,14 @@ class TrafficDelayRequest(BaseModel):
     shipment_id: int
     delay_reason: str
     notes: Optional[str] = None
+
+class VoiceCommandRequest(BaseModel):
+    """Voice command input from driver"""
+    command: str = Field(..., description="Spoken text from driver")
+    shipment_id: int = Field(..., description="Current shipment ID")
+
+class VoiceCommandResponse(BaseModel):
+    """Voice command processing result"""
+    intent: str = Field(..., description="Detected intent: start_trip | pickup | delivered | failed | unknown")
+    message: str = Field(..., description="Human-readable confirmation")
+    status_updated: bool = Field(default=False, description="Whether shipment status was changed")

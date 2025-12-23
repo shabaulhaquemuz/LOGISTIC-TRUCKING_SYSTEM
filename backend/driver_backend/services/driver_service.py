@@ -94,7 +94,8 @@ class DriverService:
                 "shipment_number": current.shipment_number,
                 "pickup_location": current.pickup_location,
                 "delivery_location": current.delivery_location,
-                "status": current.status.value if current.status else None
+                "status": current.status.value if current.status else None,
+                "predicted_eta_at": current.predicted_eta_at  # ✅ ADD THIS LINE
             }
             
             # Get last tracking location
@@ -137,3 +138,93 @@ class DriverService:
             "latitude": latitude,
             "longitude": longitude
         }
+    
+    # Add this method to the DriverService class in driver_service.py
+    def process_voice_command(self, command: str, shipment_id: int, driver_id: int) -> Dict:
+        """
+        Process voice command with STRICT keyword matching only.
+        NO AI/ML inference - safety-critical system.
+        """
+        command_lower = command.lower().strip()
+        
+        # Verify shipment belongs to this driver
+        shipment = self.shipment_repo.get_shipment_by_id(shipment_id)
+        if not shipment:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Shipment not found"
+            )
+        
+        if shipment.driver_id != driver_id:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="You are not assigned to this shipment"
+            )
+        
+        # INTENT 1: START TRIP → IN_TRANSIT
+        if any(phrase in command_lower for phrase in [
+            "start trip", "begin trip", "start journey", "trip started",
+            "starting trip", "begin journey"
+        ]):
+            self.shipment_repo.update_shipment_status(shipment_id, "IN_TRANSIT")
+            return {
+                "intent": "start_trip",
+                "message": "Trip started successfully. Status updated to IN_TRANSIT.",
+                "status_updated": True
+            }
+        
+        # INTENT 2: PICKUP CONFIRMATION → PICKED_UP
+        elif any(phrase in command_lower for phrase in [
+            "picked up", "pickup done", "shipment picked up",
+            "pickup complete", "picked up shipment"
+        ]):
+            self.shipment_repo.update_shipment_status(shipment_id, "PICKED_UP")
+            # Update pickup timestamp
+            from datetime import datetime
+            shipment.pickup_completed_at = datetime.utcnow()
+            self.db.commit()
+            return {
+                "intent": "pickup",
+                "message": "Pickup confirmed. Status updated to PICKED_UP.",
+                "status_updated": True
+            }
+        
+        # INTENT 3: DELIVERY SUCCESS → DELIVERED
+        elif any(phrase in command_lower for phrase in [
+            "delivered", "delivery completed", "package delivered",
+            "delivery done", "shipment delivered"
+        ]):
+            self.shipment_repo.update_shipment_status(shipment_id, "DELIVERED")
+            # Update delivery timestamp
+            from datetime import datetime
+            shipment.actual_delivery = datetime.utcnow()
+            self.db.commit()
+            return {
+                "intent": "delivered",
+                "message": "Delivery completed successfully. Status updated to DELIVERED.",
+                "status_updated": True
+            }
+        
+        # INTENT 4: DELIVERY FAILED → FAILED
+        elif any(phrase in command_lower for phrase in [
+            "delivery failed", "could not deliver", "customer not available",
+            "failed delivery", "cannot deliver"
+        ]):
+            self.shipment_repo.update_shipment_status(shipment_id, "FAILED")
+            # Update failure timestamp
+            from datetime import datetime
+            shipment.delivery_attempted_at = datetime.utcnow()
+            self.db.commit()
+            return {
+                "intent": "failed",
+                "message": "Delivery marked as failed. Status updated to FAILED.",
+                "status_updated": True
+            }
+        
+        # UNKNOWN COMMAND - NO DATABASE UPDATE
+        else:
+            return {
+                "intent": "unknown",
+                "message": "Command not recognized. Supported: start trip, picked up, delivered, delivery failed.",
+                "status_updated": False
+            }

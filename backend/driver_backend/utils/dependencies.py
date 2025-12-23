@@ -48,7 +48,8 @@ async def get_current_driver(
     
     try:
         payload = verify_token(token)
-        driver_id = payload.get("user_id")
+        driver_id = payload.get("id")
+
         
         if not driver_id:
             raise HTTPException(

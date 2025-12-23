@@ -4,89 +4,709 @@
     <meta charset="UTF-8">
     <title>Driver Dashboard – SupplyLink</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: #0a0e27;
+            color: #fcfcfc;
+            font-family: "Outfit", sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
 
-    <!-- Google Font -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(35, 101, 113, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(247, 147, 30, 0.1) 0%, transparent 40%);
+            z-index: 0;
+            animation: bgShift 20s ease infinite;
+        }
 
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/dashboard.css">
+        @keyframes bgShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .content-wrapper { position: relative; z-index: 1; }
+
+        .navbar {
+            background: rgba(15, 20, 40, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+            padding: 20px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .navbar-left { display: flex; align-items: center; gap: 20px; }
+
+        .nav-logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 22px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(255, 107, 53, 0.5);
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .nav-brand h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin: 0;
+            line-height: 1;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-brand p {
+            font-size: 13px;
+            color: #94a3b8;
+            letter-spacing: 2px;
+            margin: 6px 0 0 0;
+            text-transform: uppercase;
+        }
+
+        .navbar-right { display: flex; align-items: center; gap: 28px; }
+
+        .nav-user {
+            font-size: 16px;
+            color: #fcfcfc;
+            font-weight: 600;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-logout {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-family: "Outfit", sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.4);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(255, 107, 53, 0.6);
+        }
+
+        .dashboard-container {
+            padding: 48px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.15) 0%, rgba(247, 147, 30, 0.1) 100%);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 24px;
+            padding: 32px 40px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+            backdrop-filter: blur(10px);
+        }
+
+        .welcome-banner h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-banner p {
+            font-size: 16px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, rgba(20, 25, 45, 0.9) 0%, rgba(15, 20, 40, 0.95) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 24px;
+            padding: 32px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.8s ease-out backwards;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .metric-card:hover::before { opacity: 1; }
+        .metric-card:nth-child(1) { animation-delay: 0.1s; }
+        .metric-card:nth-child(2) { animation-delay: 0.2s; }
+        .metric-card:nth-child(3) { animation-delay: 0.3s; }
+        .metric-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .metric-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 107, 53, 0.5);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 107, 53, 0.3);
+        }
+
+        .metric-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .metric-icon-wrapper {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, rgba(247, 147, 30, 0.1) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover .metric-icon-wrapper {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .metric-icon {
+            width: 32px;
+            height: 32px;
+            color: #ff6b35;
+            stroke-width: 2.5;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: #94a3b8;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin: 0 0 8px 0;
+            text-transform: uppercase;
+        }
+
+        .metric-value {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 60%, #fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-section {
+            background: linear-gradient(135deg, rgba(20, 25, 45, 0.8) 0%, rgba(15, 20, 40, 0.9) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 24px;
+            padding: 36px;
+            animation: fadeInUp 0.8s ease-out backwards;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-section:hover {
+            border-color: rgba(255, 107, 53, 0.4);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-icon {
+            width: 28px;
+            height: 28px;
+            color: #ff6b35;
+            stroke-width: 2.5;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #fcfcfc;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        .shipment-content, .location-content { min-height: 200px; }
+
+        .shipment-empty, .location-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .shipment-empty svg, .location-empty svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+
+        .ship-info { display: grid; gap: 16px; }
+
+        .ship-info-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 16px 20px;
+            border-radius: 14px;
+            border-left: 4px solid #ff6b35;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ship-info-item:hover {
+            background: rgba(0, 0, 0, 0.5);
+            transform: translateX(4px);
+            border-left-color: #f7931e;
+        }
+
+        .ship-info-label {
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .ship-info-value {
+            color: #fcfcfc;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .location-grid { display: grid; gap: 16px; }
+
+        .location-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 16px 20px;
+            border-radius: 14px;
+            border-left: 4px solid #236571;
+            transition: all 0.3s ease;
+        }
+
+        .location-item:hover {
+            background: rgba(0, 0, 0, 0.5);
+            transform: translateX(4px);
+            border-left-color: #2d8a9b;
+        }
+
+        .location-label {
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .location-value {
+            color: #fcfcfc;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .actions-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            animation: fadeInUp 0.8s ease-out 0.7s backwards;
+        }
+
+        .action-btn {
+            padding: 24px 32px;
+            border-radius: 18px;
+            font-size: 17px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .action-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-icon {
+            width: 24px;
+            height: 24px;
+            stroke-width: 2.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 12px 32px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(255, 107, 53, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 16px 24px; }
+            .nav-logo { width: 44px; height: 44px; font-size: 18px; }
+            .nav-brand h1 { font-size: 22px; }
+            .nav-brand p { font-size: 11px; }
+            .nav-user { display: none; }
+            .dashboard-container { padding: 24px 20px; }
+            .welcome-banner { padding: 24px 28px; }
+            .welcome-banner h2 { font-size: 24px; }
+            .metrics-grid { grid-template-columns: 1fr; }
+            .metric-value { font-size: 40px; }
+            .actions-section { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .navbar { padding: 12px 16px; }
+            .nav-brand h1 { font-size: 18px; }
+            .nav-brand p { display: none; }
+            .btn-logout { padding: 10px 20px; font-size: 13px; }
+            .dashboard-container { padding: 20px 16px; }
+            .welcome-banner h2 { font-size: 20px; }
+        }
+
+        /* ================= VOICE ASSISTANT FLOATING BUTTON ================= */
+
+        .voice-control {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        #startVoiceBtn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.6);
+        }
+
+        #startVoiceBtn:hover {
+            transform: scale(1.08);
+        }
+
+        #voiceOutput {
+            margin-top: 10px;
+            background: rgba(15, 20, 40, 0.95);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #e5e7eb;
+            max-width: 260px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+    </style>
 </head>
-
-<body class="dashboard-body">
-
-    <!-- TOP NAVBAR -->
-    <header class="navbar">
-        <div class="navbar-left">
-            <div class="nav-logo">SL</div>
-            <div class="nav-brand">
-                <h1>SupplyLink Driver</h1>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="content-wrapper">
+        <header class="navbar">
+            <div class="navbar-left">
+                <div class="nav-logo">SL</div>
+                <div class="nav-brand">
+                    <h1>SupplyLink</h1>
+                    <p>Driver Console</p>
+                </div>
             </div>
-        </div>
+            <div class="navbar-right">
+                <div id="driverName" class="nav-user">Loading...</div>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </header>
 
-        <div class="navbar-right">
-            <div id="driverName" class="nav-user"></div>
-            <button id="logoutBtn" class="btn btn-nav">Logout</button>
-        </div>
-    </header>
-
-    <!-- MAIN CONTENT -->
-    <main class="dashboard-container">
-
-        <!-- METRICS CARDS -->
-        <section class="metrics-grid">
-
-            <div class="metric-card">
-                <p class="metric-label">Today’s Deliveries</p>
-                <h2 id="metricDeliveries">0</h2>
+        <main class="dashboard-container">
+            <div class="welcome-banner">
+                <h2>Welcome Back, <span id="driverNameWelcome">Driver</span>! 👋</h2>
+                <p>Here's your delivery overview for today</p>
             </div>
 
-            <div class="metric-card">
-                <p class="metric-label">Pending Shipments</p>
-                <h2 id="metricPending">0</h2>
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <p class="metric-label">Today's Deliveries</p>
+                            <h2 id="metricDeliveries" class="metric-value">0</h2>
+                        </div>
+                        <div class="metric-icon-wrapper">
+                            <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M9 11l3 3L22 4"></path>
+                                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <p class="metric-label">Pending</p>
+                            <h2 id="metricPending" class="metric-value">0</h2>
+                        </div>
+                        <div class="metric-icon-wrapper">
+                            <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <p class="metric-label">Completed</p>
+                            <h2 id="metricCompleted" class="metric-value">0</h2>
+                        </div>
+                        <div class="metric-icon-wrapper">
+                            <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div>
+                            <p class="metric-label">Failed</p>
+                            <h2 id="metricFailed" class="metric-value">0</h2>
+                        </div>
+                        <div class="metric-icon-wrapper">
+                            <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="15" y1="9" x2="9" y2="15"></line>
+                                <line x1="9" y1="9" x2="15" y2="15"></line>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="dashboard-grid">
+                <section class="dashboard-section">
+                    <div class="section-header">
+                        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="1" y="3" width="15" height="13"></rect>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                        <h3 class="section-title">Current Shipment</h3>
+                    </div>
+                    <div id="currentShipmentBox" class="shipment-content">
+                        <div class="ship-info">
+
+                            <div class="ship-info-item">
+                                <span class="ship-info-label">Shipment ID</span>
+                                <span id="shipId" class="ship-info-value">—</span>
+                            </div>
+
+                            <div class="ship-info-item">
+                                <span class="ship-info-label">Route</span>
+                                <span id="shipRoute" class="ship-info-value">—</span>
+                            </div>
+
+                            <div class="ship-info-item">
+                                <span class="ship-info-label">Status</span>
+                                <span id="shipStatus" class="ship-info-value">—</span>
+                            </div>
+
+                            <!-- ✅ ML ETA DISPLAY -->
+                            <div class="ship-info-item">
+                                <span class="ship-info-label">Predicted ETA (AI)</span>
+                                <span id="shipEta" class="ship-info-value">Calculating…</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </section>
+
+                <section class="dashboard-section">
+                    <div class="section-header">
+                        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <h3 class="section-title">Last Known Location</h3>
+                    </div>
+                    <div id="locationBox" class="location-content">
+                        <div class="location-empty">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <p>No recent location updates</p>
+                        </div>
+                    </div>
+                </section>
             </div>
 
-            <div class="metric-card">
-                <p class="metric-label">Completed</p>
-                <h2 id="metricCompleted">0</h2>
-            </div>
+            <section class="actions-section">
+                <a href="shipments.html" class="action-btn btn-primary">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span class="btn-text">View All Shipments</span>
+                </a>
+                <a href="profile.html" class="action-btn btn-secondary">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span class="btn-text">My Profile</span>
+                </a>
+            </section>
+        </main>
+    </div>
+        <!-- 🎤 Voice Command Floating Button -->
+    <div class="voice-control">
+        <button id="startVoiceBtn" title="Voice Command">🎤</button>
+        <p id="voiceOutput"></p>
+    </div>
 
-            <div class="metric-card">
-                <p class="metric-label">Failed Deliveries</p>
-                <h2 id="metricFailed">0</h2>
-            </div>
-        </section>
-
-        <!-- CURRENT SHIPMENT -->
-        <section class="current-shipment-section">
-            <h3 class="section-title">Current Shipment</h3>
-
-            <div id="currentShipmentBox" class="current-shipment-box">
-                <p>No active shipments right now.</p>
-            </div>
-        </section>
-
-        <!-- LOCATION STATUS -->
-        <section class="location-section">
-            <h3 class="section-title">Last Known Location</h3>
-
-            <div id="locationBox" class="location-box">
-                <p>No recent location updates.</p>
-            </div>
-        </section>
-
-        <!-- ACTION BUTTONS -->
-        <section class="actions-section" style="position: relative; z-index: 20;">
-            <a href="shipments.html" class="btn btn-primary action-btn">View All Shipments</a>
-            <a href="profile.html" class="btn btn-secondary action-btn">Profile</a>
-        </section>
-
-
-    </main>
-
-    <script src="js/dashboard.js" defer></script>
-    
+    <script src="js/dashboard.js"></script>
 </body>
 </html>

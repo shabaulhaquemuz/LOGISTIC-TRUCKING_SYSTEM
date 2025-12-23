@@ -4,6 +4,8 @@
 """
 Shipment Controller - Handles HTTP requests for shipment operations
 """
+from datetime import datetime, timedelta
+from backend.shared.location_utils import calculate_distance_km
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 from typing import List

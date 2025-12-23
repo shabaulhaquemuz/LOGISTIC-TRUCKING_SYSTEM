@@ -3,198 +3,773 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shipment Details — SupplyLink Driver</title>
+    <title>Shipment Details – SupplyLink Driver</title>
 
-    <link rel="stylesheet" href="css/main.css" />
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- Page specific styling -->
     <style>
-        .container {
-            max-width: 900px;
-            margin: auto;
-            padding: 24px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
+        :root {
+            --color-primary: #EB4304;
+            --color-primary-dark: #c73803;
+            --color-coral: #DC8360;
+            --color-teal: #236571;
+            --color-teal-light: #2e8393;
+            --color-dark: #191919;
+            --color-light: #FCFCFC;
+            --color-orange: #ff6b35;
+            --color-gold: #f7931e;
+        }
+
+        body {
+            background: #0a0e27;
+            color: var(--color-light);
+            font-family: "Outfit", sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(35, 101, 113, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(247, 147, 30, 0.1) 0%, transparent 40%);
+            z-index: 0;
+            animation: bgShift 20s ease infinite;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(15, 20, 40, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(235, 67, 4, 0.2);
+            padding: 20px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-coral) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 22px;
+            box-shadow: 0 8px 32px rgba(235, 67, 4, 0.5);
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .nav-brand h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin: 0;
+            background: linear-gradient(135deg, var(--color-orange) 0%, var(--color-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-subtitle {
+            font-size: 13px;
+            color: #94a3b8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--color-light);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2.5;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Back Button */
         .back-btn {
-            font-size: 14px;
-            margin-bottom: 22px;
-            color: var(--sl-text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            margin-bottom: 28px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #94a3b8;
+            font-size: 15px;
+            font-weight: 600;
             cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
         }
 
         .back-btn:hover {
-            color: #fff;
-            text-decoration: underline;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: var(--color-light);
+            transform: translateX(-4px);
         }
 
+        .back-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke-width: 2.5;
+            transition: transform 0.3s ease;
+        }
+
+        .back-btn:hover svg {
+            transform: translateX(-4px);
+        }
+
+        /* Details Card */
         .details-card {
-            background: linear-gradient(135deg, #2e2f34, #191919);
-            padding: 26px;
-            border-radius: 22px;
-            border: 1px solid rgba(255,255,255,0.08);
-            box-shadow: var(--sl-shadow-soft);
+            background: linear-gradient(135deg, rgba(20, 25, 45, 0.9), rgba(15, 20, 40, 0.95));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+            animation: scaleIn 0.6s ease-out 0.3s both;
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Header Section */
+        .details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 36px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+            gap: 16px;
         }
 
         .title {
-            font-size: 22px;
-            margin-bottom: 16px;
-            font-weight: 600;
-        }
-
-        .section-title {
-            font-size: 17px;
-            margin-top: 24px;
-            margin-bottom: 12px;
-            opacity: 0.85;
-            font-weight: 500;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 12px;
-        }
-
-        td {
-            padding: 6px 0;
-            font-size: 14px;
-        }
-
-        .label {
-            opacity: 0.6;
-            width: 35%;
-        }
-
-        .value {
-            font-weight: 500;
-        }
-
-        /* STATUS BADGE */
-        .status-badge {
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            display: inline-block;
-            margin-bottom: 18px;
-            text-transform: capitalize;
-        }
-
-        .badge-pending { background: #f0ad4e; }
-        .badge-assigned { background: #0275d8; }
-        .badge-in_transit { background: #5bc0de; }
-        .badge-out_for_delivery { background: #5cb85c; }
-        .badge-delivered { background: #5cb85c; }
-        .badge-failed { background: #d9534f; }
-
-        /* Buttons */
-        .actions {
-            margin-top: 24px;
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(135deg, var(--color-orange) 0%, var(--color-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             display: flex;
-            flex-direction: column;
+            align-items: center;
             gap: 12px;
         }
 
-        .btn-action {
-            padding: 12px;
-            border-radius: 14px;
-            background: var(--sl-accent);
-            color: #fff;
-            border: none;
-            font-size: 15px;
-            cursor: pointer;
-            transition: 0.15s;
+        .title-icon {
+            font-size: 32px;
+            filter: drop-shadow(0 4px 8px rgba(235, 67, 4, 0.4));
         }
 
-        .btn-action:hover {
-            background: #ff5622;
+        /* Status Badge */
+        .status-badge {
+            padding: 10px 20px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s ease-in-out infinite;
         }
 
-        .btn-fail {
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            animation: statusBlink 2s ease-in-out infinite;
+        }
+
+        @keyframes statusBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .badge-pending {
+            background: rgba(240, 173, 78, 0.2);
+            color: #f0ad4e;
+            border: 1px solid rgba(240, 173, 78, 0.4);
+        }
+
+        .badge-pending::before {
+            background: #f0ad4e;
+            box-shadow: 0 0 12px #f0ad4e;
+        }
+
+        .badge-assigned {
+            background: rgba(2, 117, 216, 0.2);
+            color: #0275d8;
+            border: 1px solid rgba(2, 117, 216, 0.4);
+        }
+
+        .badge-assigned::before {
+            background: #0275d8;
+            box-shadow: 0 0 12px #0275d8;
+        }
+
+        .badge-in_transit {
+            background: rgba(91, 192, 222, 0.2);
+            color: #5bc0de;
+            border: 1px solid rgba(91, 192, 222, 0.4);
+        }
+
+        .badge-in_transit::before {
+            background: #5bc0de;
+            box-shadow: 0 0 12px #5bc0de;
+        }
+
+        .badge-out_for_delivery {
+            background: rgba(92, 184, 92, 0.2);
+            color: #5cb85c;
+            border: 1px solid rgba(92, 184, 92, 0.4);
+        }
+
+        .badge-out_for_delivery::before {
+            background: #5cb85c;
+            box-shadow: 0 0 12px #5cb85c;
+        }
+
+        .badge-delivered {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            border: 1px solid rgba(0, 255, 136, 0.4);
+        }
+
+        .badge-delivered::before {
+            background: #00ff88;
+            box-shadow: 0 0 12px #00ff88;
+            animation: none;
+        }
+
+        .badge-failed {
+            background: rgba(217, 83, 79, 0.2);
+            color: #d9534f;
+            border: 1px solid rgba(217, 83, 79, 0.4);
+        }
+
+        .badge-failed::before {
             background: #d9534f;
+            box-shadow: 0 0 12px #d9534f;
+            animation: none;
         }
 
-        .btn-fail:hover {
-            background: #ff4f4f;
+        /* Section Title */
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            color: var(--color-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            padding-left: 16px;
         }
 
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-coral));
+            border-radius: 2px;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 14px;
+            border-left: 3px solid var(--color-teal);
+            transition: all 0.3s ease;
+        }
+
+        .info-row:hover {
+            background: rgba(0, 0, 0, 0.5);
+            border-left-color: var(--color-primary);
+            transform: translateX(4px);
+        }
+
+        .label {
+            font-size: 14px;
+            color: #94a3b8;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-light);
+            text-align: right;
+        }
+
+        /* COD Box */
         .cod-box {
-            margin-top: 10px;
-            padding: 10px;
-            background: rgba(255,183,77,0.15);
-            border: 1px solid rgba(255,183,77,0.28);
-            border-radius: 12px;
-            color: #ffca28;
-            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 183, 77, 0.15), rgba(255, 152, 0, 0.1));
+            border: 2px solid rgba(255, 183, 77, 0.3);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            animation: shimmer 2s ease-in-out infinite;
         }
 
+        @keyframes shimmer {
+            0%, 100% { box-shadow: 0 4px 16px rgba(255, 183, 77, 0.2); }
+            50% { box-shadow: 0 4px 24px rgba(255, 183, 77, 0.4); }
+        }
+
+        .cod-icon {
+            font-size: 32px;
+            filter: drop-shadow(0 2px 8px rgba(255, 183, 77, 0.5));
+        }
+
+        .cod-content h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffca28;
+            margin-bottom: 4px;
+        }
+
+        .cod-content p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* Timeline */
         .timeline {
             margin-top: 20px;
-            padding: 16px;
-            border-left: 3px solid var(--sl-accent);
+            padding: 24px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            border-left: 4px solid var(--color-teal);
         }
 
         .timeline-item {
-            margin-bottom: 12px;
+            margin-bottom: 16px;
+            padding-left: 20px;
+            position: relative;
         }
 
-        .timeline-item div {
-            opacity: 0.85;
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            background: var(--color-teal);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--color-teal);
+        }
+
+        .timeline-item .time {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+
+        .timeline-item .event {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-light);
+        }
+
+        /* Action Buttons */
+        .actions {
+            margin-top: 36px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .btn-action {
+            padding: 16px 24px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-coral));
+            color: white;
+            border: none;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: "Outfit", sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(235, 67, 4, 0.4);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-action::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 36px rgba(235, 67, 4, 0.6);
+        }
+
+        .btn-action:hover::before {
+            left: 100%;
+        }
+
+        .btn-action:active {
+            transform: translateY(0);
+        }
+
+        .btn-fail {
+            background: linear-gradient(135deg, #d9534f, #c73528);
+            box-shadow: 0 8px 24px rgba(217, 83, 79, 0.4);
+        }
+
+        .btn-fail:hover {
+            box-shadow: 0 12px 36px rgba(217, 83, 79, 0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--color-teal), var(--color-teal-light));
+            box-shadow: 0 8px 24px rgba(35, 101, 113, 0.4);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 12px 36px rgba(35, 101, 113, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 16px 24px;
+            }
+
+            .nav-logo {
+                width: 44px;
+                height: 44px;
+                font-size: 18px;
+            }
+
+            .nav-brand h1 {
+                font-size: 22px;
+            }
+
+            .nav-subtitle {
+                display: none;
+            }
+
+            .nav-link {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+
+            .nav-link svg {
+                display: none;
+            }
+
+            .container {
+                padding: 24px 16px;
+            }
+
+            .details-card {
+                padding: 28px 24px;
+            }
+
+            .details-header {
+                flex-direction: column;
+            }
+
+            .title {
+                font-size: 24px;
+            }
+
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .value {
+                text-align: left;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 
-<body class="sl-body">
-
-    <div class="container">
-
-        <div class="back-btn" onclick="history.back()">
-            ← Back to Shipments
-        </div>
-
-        <div id="detailsCard" class="details-card">
-            <div id="statusBadge"></div>
-
-            <h2 class="title">Shipment #<span id="shipId"></span></h2>
-
-            <h3 class="section-title">Customer Details</h3>
-            <table>
-                <tr><td class="label">Name:</td><td class="value" id="custName">—</td></tr>
-                <tr><td class="label">Phone:</td><td class="value" id="custPhone">—</td></tr>
-            </table>
-
-            <h3 class="section-title">Package Details</h3>
-            <table>
-                <tr><td class="label">Weight:</td><td class="value" id="pkgWeight">—</td></tr>
-                <tr><td class="label">Type:</td><td class="value" id="pkgType">—</td></tr>
-            </table>
-
-            <h3 class="section-title">Route Information</h3>
-            <table>
-                <tr><td class="label">Pickup Address:</td><td class="value" id="pickupAddr">—</td></tr>
-                <tr><td class="label">Delivery Address:</td><td class="value" id="deliveryAddr">—</td></tr>
-            </table>
-
-            <div id="codBox" class="cod-box"></div>
-
-            <h3 class="section-title">Tracking Timeline</h3>
-            <div id="timeline" class="timeline"></div>
-
-            <!-- ACTION BUTTONS -->
-            <div class="actions">
-                <button class="btn-action" onclick="markPickedUp()">Mark Picked Up</button>
-                <button class="btn-action" onclick="markInTransit()">Mark In Transit</button>
-                <button class="btn-action" onclick="markOutForDelivery()">Mark Out For Delivery</button>
-                <button class="btn-action" onclick="markDelivered()">Mark Delivered</button>
-
-                <button class="btn-fail" onclick="markFailed()">Mark as Failed</button>
-
-                <button class="btn-action" onclick="collectCOD()">Collect COD</button>
-                <button class="btn-action" onclick="reportDelay()">Report Traffic Delay</button>
+<body>
+    <div class="bg-gradient"></div>
+    
+    <div class="content-wrapper">
+        <!-- Navbar -->
+        <header class="navbar">
+            <div class="navbar-left">
+                <div class="nav-logo">SL</div>
+                <div class="nav-brand">
+                    <h1>SupplyLink</h1>
+                    <div class="nav-subtitle">Shipment Details</div>
+                </div>
             </div>
 
+            <div class="navbar-right">
+                <a href="dashboard.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="3" y="3" width="7" height="9"></rect>
+                        <rect x="14" y="3" width="7" height="5"></rect>
+                        <rect x="14" y="12" width="7" height="9"></rect>
+                        <rect x="3" y="16" width="7" height="5"></rect>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="shipments.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="1" y="3" width="15" height="13"></rect>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                        <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                        <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                    </svg>
+                    All Shipments
+                </a>
+            </div>
+        </header>
+
+        <div class="container">
+            <a href="shipments.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Back to Shipments
+            </a>
+
+            <div id="detailsCard" class="details-card">
+                <div class="details-header">
+                    <h2 class="title">
+                        <span class="title-icon">📦</span>
+                        Shipment #<span id="shipId">—</span>
+                    </h2>
+                    <div id="statusBadge"></div>
+                </div>
+
+                <h3 class="section-title">👤 Customer Details</h3>
+                <div class="info-grid">
+                    <div class="info-row">
+                        <span class="label">Name:</span>
+                        <span class="value" id="custName">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Phone:</span>
+                        <span class="value" id="custPhone">—</span>
+                    </div>
+                </div>
+
+                <h3 class="section-title">📦 Package Details</h3>
+                <div class="info-grid">
+                    <div class="info-row">
+                        <span class="label">Weight:</span>
+                        <span class="value" id="pkgWeight">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Type:</span>
+                        <span class="value" id="pkgType">—</span>
+                    </div>
+                </div>
+
+                <h3 class="section-title">🗺️ Route Information</h3>
+                <div class="info-grid">
+                    <div class="info-row">
+                        <span class="label">📍 Pickup Address:</span>
+                        <span class="value" id="pickupAddr">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">🎯 Delivery Address:</span>
+                        <span class="value" id="deliveryAddr">—</span>
+                    </div>
+                </div>
+
+                <div id="codBox" class="cod-box" style="display: none;">
+                    <div class="cod-icon">💰</div>
+                    <div class="cod-content">
+                        <h4>Cash on Delivery</h4>
+                        <p id="codAmount">Amount to collect: ₹0.00</p>
+                    </div>
+                </div>
+
+                <h3 class="section-title">🕐 Tracking Timeline</h3>
+                <div id="timeline" class="timeline">
+                    <div class="timeline-item">
+                        <div class="time">Loading timeline...</div>
+                        <div class="event">Please wait</div>
+                    </div>
+                </div>
+
+                <!-- ACTION BUTTONS -->
+                <div class="actions">
+                    <button class="btn-action" onclick="markPickedUp()">
+                        ✓ Mark Picked Up
+                    </button>
+                    <button class="btn-action" onclick="markInTransit()">
+                        🚚 Mark In Transit
+                    </button>
+                    <button class="btn-action" onclick="markOutForDelivery()">
+                        📍 Mark Out For Delivery
+                    </button>
+                    <button class="btn-action" onclick="markDelivered()">
+                        ✅ Mark Delivered
+                    </button>
+                    <button class="btn-fail" onclick="markFailed()">
+                        ❌ Mark as Failed
+                    </button>
+                    <button class="btn-secondary" onclick="collectCOD()">
+                        💰 Collect COD
+                    </button>
+                    <button class="btn-secondary" onclick="reportDelay()">
+                        ⚠️ Report Delay
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
-    <script src="js/details.js"></script>
+    <script src="js/shipment_details.js"></script>
 </body>
 </html>

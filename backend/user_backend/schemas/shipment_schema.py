@@ -19,7 +19,7 @@ class ShipmentCreate(BaseModel):
     is_home_delivery: bool = True
     is_cod: bool = False
     cod_amount: Optional[float] = None
-    estimated_delivery: Optional[datetime] = None
+
 
 
 class ShipmentResponse(BaseModel):

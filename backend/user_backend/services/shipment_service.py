@@ -4,6 +4,11 @@
 """
 Shipment Service - Handles all shipment-related business logic
 """
+from datetime import datetime, timedelta
+from backend.shared.location_utils import calculate_distance_km
+from backend.shared.models import Shipment
+from backend.driver_backend.utils.enums import ShipmentStatus
+
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 from typing import List, Optional
@@ -41,14 +46,19 @@ class ShipmentService:
         # Calculate pricing
         pricing = self.calculate_shipment_price(shipment_data.weight)
     
-        # Calculate estimated delivery (e.g., 5 days from now)
-        from datetime import datetime, timedelta
-        estimated_delivery = datetime.utcnow() + timedelta(days=5)
-    
-        # If heavy cargo, add more days
-        if shipment_data.weight and shipment_data.weight > 50:
-         estimated_delivery += timedelta(days=2)
-    
+        # 1. Calculate distance using addresses
+        distance_km = calculate_distance_km(
+            pickup_address=shipment_data.pickup_location,
+            delivery_address=shipment_data.delivery_location
+        )
+
+        # 2. Static ETA calculation (non-AI)
+        AVERAGE_SPEED_KMPH = 40
+        BUFFER_FACTOR = 1.15
+
+        estimated_hours = (distance_km / AVERAGE_SPEED_KMPH) * BUFFER_FACTOR
+        estimated_delivery_time = datetime.utcnow() + timedelta(hours=estimated_hours)
+
         # Create shipment
         new_shipment = Shipment(
             shipment_number=self.generate_shipment_number(),
@@ -58,8 +68,8 @@ class ShipmentService:
             cargo_type=shipment_data.cargo_type,
             weight=shipment_data.weight,
             dimensions=shipment_data.dimensions,
+            estimated_delivery=estimated_delivery_time,
             status=ShipmentStatus.PENDING,
-            estimated_delivery=estimated_delivery,  # System-calculated
             is_home_pickup=shipment_data.is_home_pickup,
             is_home_delivery=shipment_data.is_home_delivery,
             is_cod=shipment_data.is_cod,
